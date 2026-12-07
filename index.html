@@ -85,13 +85,14 @@ label.opt{display:flex;justify-content:space-between;align-items:center;padding:
   <div class="stage" id="homeStage"></div>
   <div class="cap" id="homeCap"></div>
   <div class="card"><h2>今日の3場面</h2><div id="todayList"></div></div>
+  <div class="card hidden" id="patCard"><h2>今日の1パターン</h2><div class="scn" id="patRow"></div><div class="sub">1つの型を、入れ替え語3つで練習します（約2分）。</div></div>
   <button class="btn" id="btnStart">はじめる（約5分）</button>
-  <div class="nav"><button data-go="route">旅のルート</button><button data-go="tips">豆知識帳</button><button data-go="settings">設定</button></div>
+  <div class="nav"><button data-go="route">旅のルート</button><button id="goHome">帰国後の毎日</button><button data-go="tips">豆知識帳</button><button data-go="settings">設定</button></div>
   <h2 style="margin-top:20px">旅の進み具合</h2>
   <div class="sub" id="journeyProg"></div>
   <button class="btn sec hidden" id="goalBanner" style="margin:8px 0">完走の記録を見る</button>
   <div id="journeyList"></div>
-  <p class="sub" style="margin-top:14px">モックアップ版：ヨーロッパ編とパターン編の全15地点（72場面）と豆知識49件が入っています。録音・判定はしません。</p>
+  <p class="sub" style="margin-top:14px">モックアップ版：ヨーロッパ編・パターン編・帰国編（第5章）の全16地点（81場面）と豆知識49件が入っています。録音・判定はしません。</p>
 </section>
 
 <!-- 場面 -->
@@ -110,6 +111,7 @@ label.opt{display:flex;justify-content:space-between;align-items:center;padding:
     <div class="bubble"><div class="who">相手</div><div class="sent" id="repEn" style="font-size:20px"></div><div class="ja hidden" id="repJa"></div></div>
     <div id="quizBox" class="hidden"><div style="font-weight:700" id="quizQ"></div><div class="quiz" id="quizBtns"></div><div class="fb" id="quizFb"></div></div>
   </div>
+  <button class="btn ok hidden" id="btnReveal" style="margin-top:8px">答えを見る</button>
   <div class="row" style="margin-top:8px"><button class="btn sec small" id="btnHear">▶ もう一度聞く</button><button class="btn sec small" id="btnSkip">とばす</button></div>
   <div id="endBtns" class="row hidden" style="margin-top:12px"><button class="btn sec" id="bAgain">もう一回</button><button class="btn ok" id="bOk">大丈夫</button><button class="btn" id="bNext">次へ</button></div>
   <p class="sub" id="endHint"></p>
@@ -136,7 +138,7 @@ label.opt{display:flex;justify-content:space-between;align-items:center;padding:
 
 <!-- 完走 -->
 <section id="goal" class="hidden">
-  <div class="sub" style="margin:6px 0">ヨーロッパ編・パターン編</div>
+  <div class="sub" style="margin:6px 0">ヨーロッパ編・パターン編・帰国編</div>
   <div class="stage" id="goalStage" style="background:#fff3c4"></div>
   <h2 style="text-align:center;font-size:24px;margin-top:12px">旅を完走しました</h2>
   <div class="card" id="goalStats"></div>
@@ -148,9 +150,11 @@ label.opt{display:flex;justify-content:space-between;align-items:center;padding:
 <!-- ルート -->
 <section id="route" class="hidden">
   <button class="back" data-go="home">← ホーム</button>
-  <h2>ヨーロッパ編のルート</h2>
+  <div class="row" style="margin:6px 0 4px"><button class="btn small sec" id="tabTravel">旅のルート</button><button class="btn small sec" id="tabHome">帰国後の毎日</button></div>
+  <h2 id="routeTitle">ヨーロッパ編のルート</h2>
+  <div class="card hidden" id="homeLock"><div style="font-weight:700">帰国編はまだ開いていません</div><div class="sub" style="margin:6px 0 10px">旅編の9地点をひととおり回ると開きます。旅の途中で気分を変えたいときは、今すぐ開くこともできます（設定からも変えられます）。</div><button class="btn" id="openHome">今すぐ帰国編を開く</button></div>
   <div class="card" id="routeList"></div>
-  <p class="sub">着いた地点の場面は、いつでも1つずつ練習できます。地点の4場面をひととおりやると、次の地点に進めます。</p>
+  <p class="sub" id="routeNote"></p>
 </section>
 
 <!-- 豆知識帳 -->
@@ -168,6 +172,9 @@ label.opt{display:flex;justify-content:space-between;align-items:center;padding:
     <label class="opt">場面の説明を日本語で読み上げる<input type="checkbox" id="sJa"></label>
     <label class="opt">英語の速さ<select id="sRate"><option value="0.75">ゆっくり</option><option value="0.9">ふつう</option><option value="1">はやめ</option></select></label>
     <label class="opt">想定外の返事が出る割合<select id="sTwist"><option value="0">出さない</option><option value="0.3">ときどき（3割）</option><option value="0.6">よく（6割）</option><option value="1">毎回</option></select></label>
+    <label class="opt">思い出し（2回目からは、日本語を見て先に英語を言う）<input type="checkbox" id="sRecall"></label>
+    <label class="opt">帰国編を先に開く（旅の途中でも入れます）<input type="checkbox" id="sHome"></label>
+    <label class="opt">今日の3場面<select id="sMix"><option value="mix">旅と帰国後をまぜる</option><option value="travel">旅だけ</option><option value="home">帰国後だけ</option></select></label>
     <label class="opt">すべての地点を開放（確認用）<input type="checkbox" id="sAll"></label>
   </div>
   <div class="card"><div style="font-weight:700">読み上げの声（この端末）</div><div class="sub" id="voiceInfo"></div><div class="row" style="margin-top:8px"><button class="btn sec small" id="testJa">日本語を試す</button><button class="btn sec small" id="testEn">英語を試す</button><button class="btn sec small" id="testMix">切り替えを試す</button></div></div>
@@ -177,13 +184,13 @@ label.opt{display:flex;justify-content:space-between;align-items:center;padding:
 </div>
 <script>
 'use strict';
-const VERSION='261207a';
+const VERSION='261207b';
 const SCENES=[
-{"id":"E01-1","stop":1,"type":"用事","unit":"I'm here for ～.","title":"入国審査で目的を言う","setting_ja":"入国審査の窓口。係の人に旅の目的を聞かれた。観光だと伝えたい。","want_ja":"観光で来ました","en":"I'm *here* / for *{sightseeing}*.","ja":"{観光}で来ました。","hard_en":"","slots":[{"en":"sightseeing","ja":"観光"},{"en":"a holiday","ja":"休暇"},{"en":"work","ja":"仕事"},{"en":"a wedding","ja":"結婚式"}],"reply":{"en":"*Welcome*. / *Enjoy* your *stay*.","ja":"ようこそ。滞在を楽しんでください。","next_en":"*Thank* you.","next_ja":"ありがとうございます。"},"twists":[{"kind":"追加の質問","en":"How *long* / are you *staying*?","ja":"どのくらい滞在しますか？","quiz_ja":"何を聞かれた？","quiz_answer":"滞在の長さ","quiz_wrong":"泊まる場所","next_en":"For *five days*.","next_ja":"5日間です。"},{"kind":"品切れ・できない","en":"The *camera* / is not *working*. / This *way*, / *please*.","ja":"カメラが故障しています。こちらへどうぞ。","quiz_ja":"何が起きた？","quiz_answer":"カメラの故障","quiz_wrong":"列の混雑","next_en":"*OK*.","next_ja":"分かりました。"}],"prop":"パスポート、審査ブースのカメラ","acting":"ピクトはパスポートを両手で丁寧に差し出し、直立不動で答える。言い終わると小さく敬礼しかけて、慌てて手を下ろす。","words":["here","stay","long","day","camera"],"tip_ids":["T49"]},
+{"id":"E01-1","stop":1,"type":"用事","unit":"I'm here for ～.","title":"入国審査で目的を言う","setting_ja":"入国審査の窓口。係の人に旅の目的を聞かれた。観光だと伝えたい。","want_ja":"観光で来ました","en":"I'm *here* / for *{sightseeing}*.","ja":"{観光}で来ました。","hard_en":"","slots":[{"en":"sightseeing","ja":"観光"},{"en":"a vacation","ja":"休暇"},{"en":"work","ja":"仕事"},{"en":"a wedding","ja":"結婚式"}],"reply":{"en":"*Welcome*. / *Enjoy* your *stay*.","ja":"ようこそ。滞在を楽しんでください。","next_en":"*Thank* you.","next_ja":"ありがとうございます。"},"twists":[{"kind":"追加の質問","en":"How *long* / are you *staying*?","ja":"どのくらい滞在しますか？","quiz_ja":"何を聞かれた？","quiz_answer":"滞在の長さ","quiz_wrong":"泊まる場所","next_en":"For *five days*.","next_ja":"5日間です。"},{"kind":"品切れ・できない","en":"The *camera* / is not *working*. / This *way*, / *please*.","ja":"カメラが故障しています。こちらへどうぞ。","quiz_ja":"何が起きた？","quiz_answer":"カメラの故障","quiz_wrong":"列の混雑","next_en":"*OK*.","next_ja":"分かりました。"}],"prop":"パスポート、審査ブースのカメラ","acting":"ピクトはパスポートを両手で丁寧に差し出し、直立不動で答える。言い終わると小さく敬礼しかけて、慌てて手を下ろす。","words":["here","stay","long","day","camera"],"tip_ids":["T49"]},
 {"id":"E01-2","stop":1,"type":"用事","unit":"Where is the bus to ～?","title":"街へのバスを聞く","setting_ja":"空港の案内所。街の中心部へ行きたいが、バスの乗り場が分からない。","want_ja":"街へ行くバスはどこですか","en":"Where is / the *bus* / to *{the city center}*?","ja":"{街の中心部}へ行くバスはどこですか？","hard_en":"","slots":[{"en":"the city center","ja":"街の中心部"},{"en":"Edinburgh Castle","ja":"エディンバラ城"},{"en":"the station","ja":"駅"},{"en":"my hotel","ja":"私のホテル"}],"reply":{"en":"It's / *outside*, / *door three*.","ja":"外の、3番ドアの前です。","next_en":"*Thank* you.","next_ja":"ありがとうございます。"},"twists":[{"kind":"品切れ・できない","en":"*Sorry*, / that bus / is *finished* / for *today*.","ja":"すみません、そのバスは今日はもう終わりました。","quiz_ja":"バスはどうだと言われた？","quiz_answer":"今日はもう終わり","quiz_wrong":"もうすぐ来る","next_en":"Then, / where can I *get* / a *taxi*?","next_ja":"では、タクシーはどこで乗れますか？"},{"kind":"追加の質問","en":"Are you *staying* / in the *city*?","ja":"街に泊まるのですか？","quiz_ja":"何を聞かれた？","quiz_answer":"街に泊まるか","quiz_wrong":"バスの料金","next_en":"*Yes*, / near the *castle*.","next_ja":"はい、城の近くです。"}],"prop":"スーツケース、案内所のカウンター","acting":"ピクトはスーツケースを両手で抱え、案内所の前で真剣にきょろきょろする。指さされた方向に深くお辞儀する。","words":["bus","city","station","taxi","outside"],"tip_ids":["T02"]},
 {"id":"E01-3","stop":1,"type":"雑談","unit":"Your ～ is beautiful.","title":"街の印象を伝える","setting_ja":"街に着いた。通りの人に、街が素敵だという気持ちを伝えたくなった。","want_ja":"あなたの街は素敵ですね","en":"Your *{city}* / is *beautiful*.","ja":"あなたの{街}は素敵ですね。","hard_en":"","slots":[{"en":"city","ja":"街"},{"en":"town","ja":"町"},{"en":"castle","ja":"お城"}],"reply":{"en":"*Thank* you. / *Welcome* to *Edinburgh*.","ja":"ありがとう。エディンバラへようこそ。","next_en":"I'm *happy* / to be *here*.","next_ja":"来られてうれしいです。"},"twists":[{"kind":"違う物・違う答え","en":"Oh, / it's just *rain* / and *old stones*.","ja":"いやあ、雨と古い石ばかりですよ。","quiz_ja":"相手は街を何と言った？","quiz_answer":"雨と古い石","quiz_wrong":"海と山","next_en":"But / I *like* it.","next_ja":"でも、気に入りました。"},{"kind":"聞き返される","en":"*Sorry*?","ja":"はい？（もう一度）","quiz_ja":"相手は何と言った？","quiz_answer":"もう一度言って","quiz_wrong":"ありがとう","next_en":"Your *{city}*. / It's *beautiful*.","next_ja":"あなたの{街}です。素敵ですね。"}],"prop":"スーツケース、折りたたみ傘","acting":"ピクトは街並みを見渡し、真剣な顔で両手を広げて感動を表す。相手の謙遜には首を大きく横に振る。","words":["city","beautiful","castle","rain","welcome"],"tip_ids":["T15"]},
 {"id":"E01-4","stop":1,"type":"切り抜け","unit":"I need something to ～.","title":"南京錠がほしい","setting_ja":"空港の売店。スーツケース用の小さな鍵がほしいが、『南京錠』の英語が分からない。","want_ja":"カバンに鍵をかける物がほしい","en":"I *need* / *something* / to *{lock my bag}*.","ja":"{カバンに鍵をかける}物がほしいです。","hard_en":"a padlock","slots":[{"en":"lock my bag","ja":"カバンに鍵をかける"},{"en":"lock my suitcase","ja":"スーツケースに鍵をかける"},{"en":"close my bag","ja":"カバンを閉じる"}],"reply":{"en":"*Sure*. / They're / over *there*.","ja":"はい。あちらにあります。","next_en":"*Thank* you.","next_ja":"ありがとうございます。"},"twists":[{"kind":"単語を教えてくれる","en":"You *mean* / a *padlock*?","ja":"南京錠のこと？","quiz_ja":"相手が言った物の名前は？","quiz_answer":"padlock","quiz_wrong":"backpack","next_en":"*Yes*, / that's *it*. / *Thanks*.","next_ja":"そう、それです。ありがとう。"},{"kind":"品切れ・できない","en":"*Sorry*, / we don't *have* / any.","ja":"すみません、置いていないんです。","quiz_ja":"何と言われた？","quiz_answer":"置いていない","quiz_wrong":"値引きできる","next_en":"*OK*. / *Thank* you.","next_ja":"分かりました。ありがとう。"}],"prop":"スーツケース、売店の棚","acting":"ピクトは鍵をかける仕草を全身で表す。カチャッという音に合わせて、真剣な顔で両腕を十字に組む。","words":["need","something","lock","bag","key"],"tip_ids":[]},
-{"id":"E02-1","stop":2,"type":"用事","unit":"I have a booking for ～.","title":"予約を伝えてチェックイン","setting_ja":"湖水地方のB&Bに着いた。予約してあることを伝えて、チェックインしたい。","want_ja":"予約しています","en":"I have / a *booking* / for *{two nights}*.","ja":"{2泊}の予約をしています。","hard_en":"","slots":[{"en":"two nights","ja":"2泊"},{"en":"one night","ja":"1泊"},{"en":"three nights","ja":"3泊"},{"en":"a week","ja":"1週間"}],"reply":{"en":"*Welcome*! / Here's / your *key*.","ja":"ようこそ。こちらが鍵です。","next_en":"*Thank* you.","next_ja":"ありがとうございます。"},"twists":[{"kind":"追加の質問","en":"Can I have / your *name*, / *please*?","ja":"お名前をいただけますか？","quiz_ja":"何を聞かれた？","quiz_answer":"名前","quiz_wrong":"住所","next_en":"My *name* / is *Picto*.","next_ja":"ピクトです。"},{"kind":"品切れ・できない","en":"*Sorry*, / your *room* / is not *ready* yet.","ja":"すみません、お部屋はまだ用意できていません。","quiz_ja":"部屋はどうだと言われた？","quiz_answer":"まだ用意できていない","quiz_wrong":"もう用意できている","next_en":"No *problem*. / I'll *wait*.","next_ja":"大丈夫です。待ちます。"}],"prop":"予約メモ、部屋の鍵","acting":"ピクトは予約メモを両手で掲げ、真剣な顔で名前を名乗る。鍵を受け取ると、宝物のように両手で包む。","words":["booking","night","week","room","key"],"tip_ids":[]},
+{"id":"E02-1","stop":2,"type":"用事","unit":"I have a reservation for ～.","title":"予約を伝えてチェックイン","setting_ja":"湖水地方のB&Bに着いた。予約してあることを伝えて、チェックインしたい。","want_ja":"予約しています","en":"I have / a *reservation* / for *{two nights}*.","ja":"{2泊}の予約をしています。","hard_en":"","slots":[{"en":"two nights","ja":"2泊"},{"en":"one night","ja":"1泊"},{"en":"three nights","ja":"3泊"},{"en":"a week","ja":"1週間"}],"reply":{"en":"*Welcome*! / Here's / your *key*.","ja":"ようこそ。こちらが鍵です。","next_en":"*Thank* you.","next_ja":"ありがとうございます。"},"twists":[{"kind":"追加の質問","en":"Can I have / your *name*, / *please*?","ja":"お名前をいただけますか？","quiz_ja":"何を聞かれた？","quiz_answer":"名前","quiz_wrong":"住所","next_en":"My *name* / is *Picto*.","next_ja":"ピクトです。"},{"kind":"品切れ・できない","en":"*Sorry*, / your *room* / is not *ready* yet.","ja":"すみません、お部屋はまだ用意できていません。","quiz_ja":"部屋はどうだと言われた？","quiz_answer":"まだ用意できていない","quiz_wrong":"もう用意できている","next_en":"No *problem*. / I'll *wait*.","next_ja":"大丈夫です。待ちます。"}],"prop":"予約メモ、部屋の鍵","acting":"ピクトは予約メモを両手で掲げ、真剣な顔で名前を名乗る。鍵を受け取ると、宝物のように両手で包む。","words":["reservation","night","week","room","key"],"tip_ids":[]},
 {"id":"E02-2","stop":2,"type":"用事","unit":"I'd like ～, please.","title":"朝食をお願いする","setting_ja":"B&Bの朝。宿の人に、朝食をお願いしたい。","want_ja":"朝食をお願いします","en":"I'd *like* / *{a full breakfast}*, / *please*.","ja":"{フルブレックファスト}をお願いします。","hard_en":"","slots":[{"en":"a full breakfast","ja":"フルブレックファスト"},{"en":"some eggs and toast","ja":"卵とトースト"},{"en":"scrambled eggs","ja":"スクランブルエッグ"}],"reply":{"en":"Of *course*. / *Tea* / or *coffee*?","ja":"もちろんです。紅茶とコーヒー、どちらにしますか？","next_en":"*Tea*, / *please*.","next_ja":"紅茶をお願いします。"},"twists":[{"kind":"品切れ・できない","en":"*Sorry*, / we're *out* of / *eggs*.","ja":"すみません、卵が切れてしまって。","quiz_ja":"何がないと言われた？","quiz_answer":"卵","quiz_wrong":"紅茶","next_en":"Then, / just *toast*, / *please*.","next_ja":"では、トーストだけお願いします。"},{"kind":"選択を聞かれる","en":"*Breakfast* / at *eight* / or at *nine*?","ja":"朝食は8時と9時、どちらにしますか？","quiz_ja":"何を聞かれた？","quiz_answer":"朝食の時間","quiz_wrong":"部屋の番号","next_en":"At *eight*, / *please*.","next_ja":"8時にお願いします。"}],"prop":"トレイ、紅茶ポット","acting":"ピクトは空のお皿を両手で持ち、真剣な顔で注文する。卵がないと聞くと、3秒固まってから小さくうなずく。","words":["breakfast","toast","egg","tea","coffee"],"tip_ids":[]},
 {"id":"E02-3","stop":2,"type":"雑談","unit":"The view is ～.","title":"眺めの感想を言う","setting_ja":"B&Bの窓辺。湖の眺めが素晴らしい。宿の人に感想を伝えたい。","want_ja":"眺めが素晴らしいです","en":"The *view* / from here / is *{beautiful}*.","ja":"ここからの眺めは{素晴らしい}です。","hard_en":"","slots":[{"en":"beautiful","ja":"素晴らしい"},{"en":"wonderful","ja":"すてき"},{"en":"amazing","ja":"息をのむほど"},{"en":"so peaceful","ja":"とても穏やか"}],"reply":{"en":"*Thank* you. / We *love* it / *too*.","ja":"ありがとうございます。私たちも気に入っています。","next_en":"It's / so *quiet*.","next_ja":"とても静かですね。"},"twists":[{"kind":"追加の質問","en":"Are you *walking* / to the *lake* / *today*?","ja":"今日は湖まで歩きますか？","quiz_ja":"何を聞かれた？","quiz_answer":"今日の予定","quiz_wrong":"今日の天気","next_en":"*Yes*, / after *breakfast*.","next_ja":"はい、朝食のあとに。"},{"kind":"聞き返される","en":"*Sorry*?","ja":"はい？（もう一度）","quiz_ja":"相手は何と言った？","quiz_answer":"もう一度言って","quiz_wrong":"私もです","next_en":"The *view*. / It's *{beautiful}*.","next_ja":"眺めです。{素晴らしい}です。"}],"prop":"窓辺の椅子、湯気の立つカップ","acting":"ピクトは窓の外を真剣な顔で見つめ、両手を胸に当てて感動を表す。湖の方を指さして深くうなずく。","words":["view","beautiful","lake","quiet","walk"],"tip_ids":["T15"]},
 {"id":"E02-4","stop":2,"type":"切り抜け","unit":"Do you have something for ～?","title":"かゆみ止めがほしい","setting_ja":"湖のほとりを歩いたら、虫に刺されてかゆい。『かゆみ止め』の英語が分からない。","want_ja":"虫刺されに効く物はありますか","en":"Do you *have* / *something* / for *{bug bites}*?","ja":"{虫刺され}に効く物はありますか？","hard_en":"anti-itch cream","slots":[{"en":"bug bites","ja":"虫刺され"},{"en":"a mosquito bite","ja":"蚊に刺されたところ"},{"en":"itchy skin","ja":"かゆい肌"}],"reply":{"en":"*Yes*, / I have / some *cream*.","ja":"はい、クリームがありますよ。","next_en":"*Thank* you / so *much*.","next_ja":"ありがとうございます。"},"twists":[{"kind":"単語を教えてくれる","en":"You *mean* / anti-itch *cream*?","ja":"かゆみ止めのこと？","quiz_ja":"相手が言った物の名前は？","quiz_answer":"anti-itch cream","quiz_wrong":"sunscreen","next_en":"*Yes*, / that's *it*.","next_ja":"そう、それです。"},{"kind":"品切れ・できない","en":"*Sorry*, / I don't *have* / any.","ja":"ごめんなさい、持っていないんです。","quiz_ja":"何と言われた？","quiz_answer":"持っていない","quiz_wrong":"たくさんある","next_en":"*OK*. / No *problem*.","next_ja":"分かりました。大丈夫です。"}],"prop":"かゆい腕、帽子","acting":"ピクトは腕を真剣な顔でかきながら、かゆみを全身で表す。クリームを受け取ると、宝物のように見つめる。","words":["have","something","bite","itchy","cream"],"tip_ids":[]},
@@ -250,7 +257,16 @@ const SCENES=[
 {"id":"RB09","stop":15,"type":"用事","unit":"It seems 〜 / It looks 〜","title":"様子を伝える","setting_ja":"旅先で同行者と一緒に、機械や状況の様子を確認しながら伝えたいこと。","want_ja":"よくなってきているみたい","en":"It *seems* / *{to be getting better}*.","ja":"{よくなってきているみたいだね}","hard_en":"","slots":[{"en":"to be getting better","ja":"よくなってきているみたいだね"},{"en":"to be working now","ja":"今は調子がいいみたいだね"},{"en":"to be really crowded today","ja":"今日はとても混んでいるみたいだね"},{"en":"to be taking longer than normal","ja":"いつもより長くかかっているみたいだね"}],"reply":{"en":"I *hope* / it *stays* / that way.","ja":"そのままでいてほしいね。"},"twists":[{"kind":"違う物・違う答え","en":"It *still* / *looks* / a bit / *strange*.","ja":"まだ少し変に見えるよ。","quiz_ja":"まだ変に見えると言ったか？","quiz_answer":"strange","quiz_wrong":"better","next_en":"Let's *wait* / a *bit*.","next_ja":"もう少し待ってみよう。"},{"kind":"追加の質問","en":"Do you *think* / it's / *fixed* / *now*?","ja":"もう直ったと思う？","quiz_ja":"直ったか聞いているか？","quiz_answer":"fixed","quiz_wrong":"working","next_en":"I *think* / *so*.","next_ja":"そう思うよ。"}],"prop":"スマートフォン","acting":"ピクトがスマホの画面をじっと見つめ、祈るように両手を握りしめている。真剣な表情で画面の変化を観察している。","words":["seem","better","work","crowded","normal","fixed"],"tip_ids":[]},
 {"id":"RB10","stop":15,"type":"用事","unit":"It depends on ～","title":"明日の予定を相談","setting_ja":"同行者と明日の観光プランを話し合っている。状況によって変わることを伝えたい。","want_ja":"天気次第ですね","en":"It *depends* / on *{the weather}*","ja":"{天気次第ですね}","hard_en":"","slots":[{"en":"the weather","ja":"天気次第ですね"},{"en":"your schedule","ja":"あなたの予定次第ですね"},{"en":"your budget","ja":"あなたの予算次第ですね"},{"en":"how much time we have","ja":"どのくらい時間があるかによりますね"}],"reply":{"en":"That's *true*. / Let's *check* / the *forecast*.","ja":"そうですね。予報を確認しましょう。"},"twists":[{"kind":"追加の質問","en":"What will / you do / if it *rains*?","ja":"もし雨が降ったらどうしますか？","quiz_ja":"雨が降ったら？","quiz_answer":"rains","quiz_wrong":"forecast","next_en":"We *can* / go to a *museum*.","next_ja":"美術館に行けますね。"},{"kind":"違う物・違う答え","en":"I *think* / it will / be *sunny*.","ja":"晴れると思いますよ。","quiz_ja":"晴れる？","quiz_answer":"sunny","quiz_wrong":"rains","next_en":"I *hope* / so *too*.","next_ja":"私もそう願っています。"}],"prop":"地図とスマートフォン","acting":"ピクトが真剣な顔で地図を広げ、空を仰ぎ見ながら、非常に慎重に明日の計画を検討している。","words":["depend","weather","schedule","budget","forecast"],"tip_ids":[]},
 {"id":"RB11","stop":15,"type":"用事","unit":"～ than I expected","title":"予想外の料金","setting_ja":"タクシーを降りて、支払った料金について同行者に伝える。","want_ja":"思ったより高かった","en":"*{It was more expensive}* / than I *expected*.","ja":"{思ったより高かった}","hard_en":"","slots":[{"en":"It was more expensive","ja":"思ったより高かった"},{"en":"It was harder","ja":"思ったよりも大変でした"},{"en":"I'm more tired","ja":"予想以上に疲れています"},{"en":"This is taking longer","ja":"思ったより時間がかかっている"}],"reply":{"en":"I / *know*. / It was / a *surprise*.","ja":"わかるよ。びっくりしたね。"},"twists":[{"kind":"追加の質問","en":"Did / you *check* / the *price* / first?","ja":"先に値段を確認したの？","quiz_ja":"先に値段を確認したか聞いていますか？","quiz_answer":"check","quiz_wrong":"surprise","next_en":"No, / I *didn't*.","next_ja":"いいえ、しませんでした。"},{"kind":"違う物・違う答え","en":"Really? / I / *thought* / it was *cheap*.","ja":"本当に？ 安いと思ったけど。","quiz_ja":"安いと思ったと言っていますか？","quiz_answer":"cheap","quiz_wrong":"expensive","next_en":"Are / you *sure*?","next_ja":"本当にそう思う？"}],"prop":"財布","acting":"財布を閉じながら、深刻な表情で肩を落とすピクト。真剣に予算オーバーを嘆いている。","words":["expensive","expect","surprise","check","price"],"tip_ids":[]},
-{"id":"RB12","stop":15,"type":"用事","unit":"No wonder ～","title":"納得の人混み","setting_ja":"祭りの広場で、凄まじい人混みを見て同行者に納得して伝える。","want_ja":"混むのも無理はない","en":"*No wonder* / *{it's crowded}*.","ja":"{混むのも無理はない}","hard_en":"","slots":[{"en":"it's crowded","ja":"混むのも無理はない"},{"en":"it's so famous","ja":"それがとても有名なのも不思議ではない"},{"en":"this is a popular place","ja":"ここが人気があるのも不思議ではない"}],"reply":{"en":"Yes, / *everyone* / *loves* / this festival.","ja":"ええ、みんなこの祭りが大好きですからね。"},"twists":[{"kind":"追加の質問","en":"Do you / *know* / *why* / it's so busy / *today*?","ja":"今日はなぜこんなに忙しい（混んでいる）か知っていますか？","quiz_ja":"なぜ（why）か聞いていますか？","quiz_answer":"why","quiz_wrong":"today","next_en":"Maybe / *because* / of the *parade*.","next_ja":"たぶんパレードのせいでしょう。"},{"kind":"違う物・違う答え","en":"Actually, / it's / *not* / *usually* / this busy.","ja":"実は、普段はこんなに混んではいないんですよ。","quiz_ja":"普段は（usually）ではないと言っていますか？","quiz_answer":"usually","quiz_wrong":"actually","next_en":"Really? / *That's* / *surprising*!","next_ja":"本当ですか？それは驚きです！"}],"prop":"賑やかな祭りの背景パネル","acting":"ピクトが人混みに押し流されそうになりながら、真剣な表情で深く頷き、納得した様子で呟く。","words":["wonder","crowded","famous","popular","festival","surprise"],"tip_ids":[]}
+{"id":"RB12","stop":15,"type":"用事","unit":"No wonder ～","title":"納得の人混み","setting_ja":"祭りの広場で、凄まじい人混みを見て同行者に納得して伝える。","want_ja":"混むのも無理はない","en":"*No wonder* / *{it's crowded}*.","ja":"{混むのも無理はない}","hard_en":"","slots":[{"en":"it's crowded","ja":"混むのも無理はない"},{"en":"it's so famous","ja":"それがとても有名なのも不思議ではない"},{"en":"this is a popular place","ja":"ここが人気があるのも不思議ではない"}],"reply":{"en":"Yes, / *everyone* / *loves* / this festival.","ja":"ええ、みんなこの祭りが大好きですからね。"},"twists":[{"kind":"追加の質問","en":"Do you / *know* / *why* / it's so busy / *today*?","ja":"今日はなぜこんなに忙しい（混んでいる）か知っていますか？","quiz_ja":"なぜ（why）か聞いていますか？","quiz_answer":"why","quiz_wrong":"today","next_en":"Maybe / *because* / of the *parade*.","next_ja":"たぶんパレードのせいでしょう。"},{"kind":"違う物・違う答え","en":"Actually, / it's / *not* / *usually* / this busy.","ja":"実は、普段はこんなに混んではいないんですよ。","quiz_ja":"普段は（usually）ではないと言っていますか？","quiz_answer":"usually","quiz_wrong":"actually","next_en":"Really? / *That's* / *surprising*!","next_ja":"本当ですか？それは驚きです！"}],"prop":"賑やかな祭りの背景パネル","acting":"ピクトが人混みに押し流されそうになりながら、真剣な表情で深く頷き、納得した様子で呟く。","words":["wonder","crowded","famous","popular","festival","surprise"],"tip_ids":[]},
+{"id":"H05-1","stop":20,"type":"用事","pattern":"P38","role":"speak","unit":"Let's ～.","title":"待ち合わせ場所を決める","setting_ja":"マヤの来日日が決まった。ビデオ通話で、どこで会うか決めたい。","want_ja":"空港で会おう","en":"*Let's* / *meet* / at *{the airport}*.","ja":"{空港}で会おう。","hard_en":"","slots":[{"en":"the airport","ja":"空港"},{"en":"Tokyo Station","ja":"東京駅"},{"en":"your hotel","ja":"あなたのホテル"},{"en":"the ticket gate","ja":"改札"}],"reply":{"en":"*Perfect*. / I'll *text* you / when I *land*.","ja":"いいね。着いたらメッセージするね。","next_en":"*Great*. / *See* you *then*!","next_ja":"よかった。じゃあ、そのときに！"},"twists":[{"kind":"追加の質問","en":"What *time* / is *good* / for you?","ja":"何時がいい？","quiz_ja":"何を聞かれた？","quiz_answer":"都合のいい時間","quiz_wrong":"会う場所","next_en":"*Any* time / after *noon*.","next_ja":"お昼以降ならいつでも。"},{"kind":"予定の変更","en":"My *flight* / might be *late*.","ja":"飛行機が遅れるかも。","quiz_ja":"何が起きそう？","quiz_answer":"飛行機の遅れ","quiz_wrong":"ホテルの変更","next_en":"No *problem*. / I'll *wait*.","next_ja":"大丈夫。待ってるよ。"}],"prop":"ノートパソコン、手帳","acting":"ピクトは画面に向かって手帳を開き、真剣な顔で空港の地図を指さす。カメラに近づきすぎて、顔が画面いっぱいになる。","words":["meet","text","land","flight","late"],"tip_ids":["T04"]},
+{"id":"H05-2","stop":20,"type":"用事","pattern":"P36","role":"speak","unit":"Why don't you ～?","title":"移動のしかたを勧める","setting_ja":"マヤが日本での移動を心配している。電車のパスを勧めたい。","want_ja":"電車のパスを買ったら？","en":"Why *don't* you / *{get a train pass}*?","ja":"{電車のパスを買っ}たら？","hard_en":"","slots":[{"en":"get a train pass","ja":"電車のパスを買う"},{"en":"bring a small bag","ja":"小さいカバンを持ってくる"},{"en":"stay near the station","ja":"駅の近くに泊まる"},{"en":"try a capsule hotel","ja":"カプセルホテルに泊まってみる"}],"reply":{"en":"*Good* idea. / Where can I / *buy* one?","ja":"いい考え。どこで買えるの？","next_en":"At the *airport*.","next_ja":"空港で買えるよ。"},"twists":[{"kind":"追加の質問","en":"Is it / *expensive*?","ja":"高いの？","quiz_ja":"何を聞かれた？","quiz_answer":"値段","quiz_wrong":"使える場所","next_en":"Not *really*. / It *saves* money.","next_ja":"そうでもないよ。節約になるし。"},{"kind":"もう決まっていた","en":"I *already* / *have* one.","ja":"もう持ってるよ。","quiz_ja":"マヤは何と言った？","quiz_answer":"もう持っている","quiz_wrong":"まだ買っていない","next_en":"Oh, / *perfect*!","next_ja":"あ、ばっちりだね！"}],"prop":"ノートパソコン、路線図","acting":"ピクトは大きな路線図を広げてカメラに見せる。折りたたもうとして、路線図と格闘を始める。","words":["pass","train","buy","expensive","already"],"tip_ids":["T40"]},
+{"id":"H05-3","stop":20,"type":"雑談","pattern":"P36b","role":"speak","unit":"Why don't we ～?","title":"一緒に出かけようと誘う","setting_ja":"通話で、マヤと日本で何をするか話している。一緒に出かけようと誘いたい。","want_ja":"一緒に富士山に行かない？","en":"Why *don't* we / *{go to Mount Fuji}* / *together*?","ja":"一緒に{富士山に行か}ない？","hard_en":"","slots":[{"en":"go to Mount Fuji","ja":"富士山に行く"},{"en":"visit a hot spring","ja":"温泉に行く"},{"en":"cook dinner","ja":"夕食を作る"},{"en":"rent bikes","ja":"自転車を借りる"}],"reply":{"en":"I'd *love* that!","ja":"ぜひ行きたい！","next_en":"*Great*. / I'll *plan* it.","next_ja":"よかった。計画しておくね。"},"twists":[{"kind":"追加の質問","en":"Is it *far* / from *Tokyo*?","ja":"東京から遠いの？","quiz_ja":"何を聞かれた？","quiz_answer":"東京からの距離","quiz_wrong":"かかるお金","next_en":"About / *two hours* / by *bus*.","next_ja":"バスで2時間くらいだよ。"},{"kind":"やんわり断られる","en":"*Maybe* / *next time*. / I'm only there / for a *week*.","ja":"次の機会にしようかな。1週間しかいないから。","quiz_ja":"マヤの返事は？","quiz_answer":"今回はやめておく","quiz_wrong":"ぜひ行きたい","next_en":"*OK*, / *next time* / then.","next_ja":"じゃあ、次の機会にね。"}],"prop":"ノートパソコン、旅行ガイド","acting":"ピクトは旅行ガイドを開き、富士山のページをカメラに押し当てる。マヤに見えているか、何度も画面をのぞき込む。","words":["together","love","plan","far","week"],"tip_ids":["T33"]},
+{"id":"H05-4","stop":20,"type":"用事","pattern":"P37","role":"speak","unit":"How about ～?","title":"週末の行き先を提案する","setting_ja":"来日するマヤと、土曜日にどこへ行くか相談している。行き先を提案したい。","want_ja":"土曜日は鎌倉はどう？","en":"How *about* / *{Kamakura}* / on *Saturday*?","ja":"土曜日は{鎌倉}はどう？","hard_en":"","slots":[{"en":"Kamakura","ja":"鎌倉"},{"en":"a food tour","ja":"食べ歩き"},{"en":"the aquarium","ja":"水族館"},{"en":"a baseball game","ja":"野球の試合"}],"reply":{"en":"*Sounds* / *perfect*!","ja":"いいね！","next_en":"*Great*. / I'll *check* / the *trains*.","next_ja":"よかった。電車を調べておくね。"},"twists":[{"kind":"追加の質問","en":"What can we / *do* there?","ja":"そこで何ができるの？","quiz_ja":"何を聞かれた？","quiz_answer":"そこでできること","quiz_wrong":"そこへの行き方","next_en":"*Lots* of things. / You'll *see*!","next_ja":"いろいろあるよ。行けばわかる！"},{"kind":"予定がある","en":"I have *plans* / on *Saturday*. / How about *Sunday*?","ja":"土曜日は予定があるの。日曜日はどう？","quiz_ja":"マヤの提案は？","quiz_answer":"日曜日にする","quiz_wrong":"土曜日の朝にする","next_en":"*Sunday* / *works* for me.","next_ja":"日曜日でいいよ。"}],"prop":"ノートパソコン、カレンダー","acting":"ピクトはカレンダーの土曜日に大きな丸を描き、得意げにカメラへ向ける。丸が大きすぎて、金曜日まで囲んでいる。","words":["Saturday","sounds","check","plans","works"],"tip_ids":["T33"]},
+{"id":"H05-5","stop":20,"type":"雑談","pattern":"P47","role":"speak","unit":"What do you say to ～?","title":"最後の夜の過ごし方を提案する","setting_ja":"マヤの滞在の最終日。夜に何をするか、提案したい。","want_ja":"最後の夜は焼き鳥はどう？","en":"What do you *say* / to *{yakitori}* / on your *last night*?","ja":"最後の夜は{焼き鳥}はどう？","hard_en":"","slots":[{"en":"yakitori","ja":"焼き鳥"},{"en":"karaoke","ja":"カラオケ"},{"en":"a sushi dinner","ja":"お寿司の夕食"},{"en":"a night view","ja":"夜景"}],"reply":{"en":"*Yes*! / I've *always* / wanted to *try* that.","ja":"いいね！ずっとやってみたかったの。","next_en":"Then / it's a *plan*.","next_ja":"じゃあ決まりだね。"},"twists":[{"kind":"心配ごと","en":"I'll be *tired* / that *day*.","ja":"その日は疲れてそう。","quiz_ja":"マヤの心配は？","quiz_answer":"疲れていそう","quiz_wrong":"お金が足りない","next_en":"We can *go* / *early* / then.","next_ja":"じゃあ早めに行こう。"},{"kind":"追加の質問","en":"What *time* / should we *meet*?","ja":"何時に会う？","quiz_ja":"何を聞かれた？","quiz_answer":"待ち合わせの時間","quiz_wrong":"待ち合わせの場所","next_en":"*Seven* o'clock?","next_ja":"7時はどう？"}],"prop":"ノートパソコン、お店のチラシ","acting":"ピクトは焼き鳥の串を持つまねをして、真剣な顔でかぶりつく動きをする。食べ終わると、空の手で串をそっとお皿に置く。","words":["say","last","always","try","tired"],"tip_ids":[]},
+{"id":"H05-6","stop":20,"type":"用事","pattern":"P35","role":"speak","unit":"Would you like to ～?","title":"日本ならではの体験に誘う","setting_ja":"マヤに、日本ならではのことをやってみたいか聞きたい。","want_ja":"納豆を食べてみたい？","en":"Would you *like* / to *{try natto}*?","ja":"{納豆を食べてみ}たい？","hard_en":"","slots":[{"en":"try natto","ja":"納豆を食べてみる"},{"en":"wear a yukata","ja":"浴衣を着てみる"},{"en":"meet my family","ja":"家族に会う"},{"en":"see a sumo match","ja":"相撲を見る"}],"reply":{"en":"*Sure*, / why *not*?","ja":"うん、いいね。","next_en":"*Great*! / I'll *set* it *up*.","next_ja":"よかった！準備しておくね。"},"twists":[{"kind":"追加の質問","en":"What *is* it, / *exactly*?","ja":"それって、どういうもの？","quiz_ja":"何を聞かれた？","quiz_answer":"それが何か","quiz_wrong":"いくらかかるか","next_en":"It's a *Japanese* / *thing*. / You'll *see*!","next_ja":"日本ならではのものだよ。見ればわかる！"},{"kind":"やんわり断られる","en":"*Maybe* / *another* *day*.","ja":"また別の日にしようかな。","quiz_ja":"マヤの返事は？","quiz_answer":"別の日にしたい","quiz_wrong":"今日やりたい","next_en":"*Sure*, / no *problem*.","next_ja":"うん、大丈夫だよ。"}],"prop":"ノートパソコン、浴衣","acting":"ピクトは浴衣を体に当ててカメラの前でくるりと回る。帯をどう結ぶか分からず、腕を組んで考え込む。","words":["like","try","sure","exactly","another"],"tip_ids":["T25"]},
+{"id":"H05-7","stop":20,"type":"用事","pattern":"P07","role":"speak","unit":"Should I ～?","title":"手伝えることを申し出る","setting_ja":"マヤの旅の準備を手伝いたい。何かしておこうかと聞きたい。","want_ja":"レストランを予約しておこうか？","en":"*Should* I / *{book the restaurant}* / for you?","ja":"{レストランを予約し}ておこうか？","hard_en":"","slots":[{"en":"book the restaurant","ja":"レストランを予約する"},{"en":"pick you up","ja":"迎えに行く"},{"en":"buy the tickets","ja":"チケットを買う"},{"en":"make a plan","ja":"計画を立てる"}],"reply":{"en":"That would be / *great*. / *Thanks*!","ja":"助かる。ありがとう！","next_en":"No *problem*.","next_ja":"どういたしまして。"},"twists":[{"kind":"やんわり断られる","en":"I can / *do* it / *myself*.","ja":"自分でできるよ。","quiz_ja":"マヤの返事は？","quiz_answer":"自分でできる","quiz_wrong":"手伝ってほしい","next_en":"*OK*. / *Tell* me / if you need *help*.","next_ja":"わかった。手伝いが必要なら言ってね。"},{"kind":"追加の質問","en":"*How much* / does it *cost*?","ja":"いくらかかるの？","quiz_ja":"何を聞かれた？","quiz_answer":"値段","quiz_wrong":"時間","next_en":"I'll *check*.","next_ja":"調べておくね。"}],"prop":"ノートパソコン、スマートフォン","acting":"ピクトはスマートフォンを構え、いつでも予約できるように指を画面の上で待機させる。返事を待つあいだ、指がぷるぷる震える。","words":["book","pick up","great","myself","cost"],"tip_ids":["T18"]},
+{"id":"H05-8","stop":20,"type":"切り抜け","pattern":"P46","role":"speak","unit":"What if ～?","title":"天気が心配になる","setting_ja":"土曜日の計画が決まったが、ピクトは天気が心配になってきた。マヤに相談したい。","want_ja":"土曜日に雨が降ったらどうしよう？","en":"What *if* / *{it rains}* / on *Saturday*?","ja":"土曜日に{雨が降っ}たらどうしよう？","hard_en":"","slots":[{"en":"it rains","ja":"雨が降る"},{"en":"the trains stop","ja":"電車が止まる"},{"en":"it's too crowded","ja":"混みすぎている"},{"en":"we get lost","ja":"道に迷う"}],"reply":{"en":"Then / we can *go* / to a *museum*.","ja":"そのときは美術館に行けばいいよ。","next_en":"*Good* idea.","next_ja":"いい考えだね。"},"twists":[{"kind":"なだめられる","en":"Don't *worry*. / We'll *figure* it *out*.","ja":"心配しないで。なんとかなるよ。","quiz_ja":"マヤは何と言った？","quiz_answer":"なんとかなる","quiz_wrong":"予定をやめよう","next_en":"You're *right*.","next_ja":"そうだね。"},{"kind":"提案","en":"Let's *check* / the *forecast* / *first*.","ja":"まず天気予報を見てみよう。","quiz_ja":"マヤの提案は？","quiz_answer":"天気予報を見る","quiz_wrong":"傘を買う","next_en":"*OK*, / let's *see*.","next_ja":"うん、見てみよう。"}],"prop":"ノートパソコン、折りたたみ傘","acting":"ピクトは窓の外の空を何度も見上げ、折りたたみ傘を開いたり閉じたりする。最後は傘を広げたまま画面の前に座る。","words":["if","rain","museum","worry","forecast"],"tip_ids":[]},
+{"id":"H05-9","stop":20,"type":"雑談","pattern":"P42b","role":"speak","unit":"It should be ～.","title":"季節の様子を伝える","setting_ja":"マヤに「11月の京都ってどんな感じ？」と聞かれた。きっときれいだと伝えたい。","want_ja":"11月はきっときれいだよ","en":"It *should* be / *{beautiful}* / in *November*.","ja":"11月はきっと{きれい}だよ。","hard_en":"","slots":[{"en":"beautiful","ja":"きれい"},{"en":"cool","ja":"涼しい"},{"en":"busy","ja":"混んでいる"},{"en":"colorful","ja":"色とりどり"}],"reply":{"en":"I *can't* *wait*!","ja":"待ちきれない！","next_en":"*Me* *neither*.","next_ja":"私も。"},"twists":[{"kind":"追加の質問","en":"Do I *need* / a *jacket*?","ja":"上着はいる？","quiz_ja":"何を聞かれた？","quiz_answer":"上着が要るか","quiz_wrong":"傘が要るか","next_en":"*Yes*, / *bring* / a *light* one.","next_ja":"うん、薄手のを持ってきて。"},{"kind":"追加の質問","en":"Is it *crowded* / on *weekends*?","ja":"週末は混んでる？","quiz_ja":"何を聞かれた？","quiz_answer":"週末の混み具合","quiz_wrong":"平日の天気","next_en":"*Very*. / Let's go *early*.","next_ja":"すごく。早めに行こう。"}],"prop":"ノートパソコン、紅葉の写真","acting":"ピクトは紅葉の写真をカメラに見せ、両手で葉っぱが舞い落ちる様子を表現する。舞い落ちる手の動きが、なぜかどんどん速くなる。","words":["should","November","wait","jacket","weekend"],"tip_ids":[]}
 ]
 ;
 const TIPS=[
@@ -313,9 +329,14 @@ const STOPS=[
  {n:4,name:'ダブリン',spot:'パブ',bg:'#e6efe2',lm:'pub'},{n:5,name:'ブリュッセル',spot:'グランプラス',bg:'#f3ecdf',lm:'tower'},{n:6,name:'ユングフラウ',spot:'登山鉄道',bg:'#e4eef6',lm:'alps'},
  {n:7,name:'フィレンツェ',spot:'ドゥオーモ',bg:'#f6e8de',lm:'duomo'},{n:8,name:'バルセロナ',spot:'サグラダ・ファミリア',bg:'#f5eedc',lm:'sagrada'},{n:9,name:'リスボン',spot:'路面電車',bg:'#e6eef3',lm:'tram'},
  {n:10,name:'パターン編・核',spot:'核パターン',bg:'#e7f0e4',lm:''},{n:11,name:'パターン編・聞き返し',spot:'会話の修理',bg:'#e5eef7',lm:''},{n:12,name:'パターン編・移動',spot:'到着・移動',bg:'#f2ecdc',lm:''},
- {n:13,name:'パターン編・宿',spot:'宿・お願いごと',bg:'#eee9f4',lm:''},{n:14,name:'パターン編・食事',spot:'食事・買い物',bg:'#f7ead9',lm:''},{n:15,name:'パターン編・雑談',spot:'感想・雑談',bg:'#e8f3ec',lm:''}];
+ {n:13,name:'パターン編・宿',spot:'宿・お願いごと',bg:'#eee9f4',lm:''},{n:14,name:'パターン編・食事',spot:'食事・買い物',bg:'#f7ead9',lm:''},{n:15,name:'パターン編・雑談',spot:'感想・雑談',bg:'#e8f3ec',lm:''},
+{n:16,name:'第1章 ただいまの報告',spot:'マヤとの通話',bg:'#e8eef6',lm:'video',home:1},{n:17,name:'第2章 旅の思い出話',spot:'マヤとの通話',bg:'#eef0e4',lm:'video',home:1},{n:18,name:'第3章 今度は案内する側',spot:'日本の街',bg:'#f3ece0',lm:'city',home:1},
+ {n:19,name:'第4章 英語で仕事',spot:'オンライン会議',bg:'#e9eef0',lm:'office',home:1},{n:20,name:'第5章 マヤの来日準備',spot:'予定の相談',bg:'#f1ebf4',lm:'video',home:1},{n:21,name:'第6章 マヤが日本に来た',spot:'来日旅行',bg:'#f6ead9',lm:'city',home:1}];
+const TRAVEL_LAST=9;
+/* 帰国編のパターン（意味の説明は独自に書いたもの） */
+const PATTERNS={P07:{form:'Should I ～?',gist:'～しようか？／～したほうがいい？'},P35:{form:'Would you like to ～?',gist:'～してみたい？（ていねいな誘い）'},P36:{form:'Why don\'t you ～?',gist:'～したら？（軽いすすめ）'},P36b:{form:'Why don\'t we ～?',gist:'一緒に～しない？'},P37:{form:'How about ～?',gist:'～はどう？（軽い提案）'},P38:{form:'Let\'s ～.',gist:'～しよう'},P42b:{form:'It should be ～.',gist:'きっと～だよ（予想）'},P46:{form:'What if ～?',gist:'もし～だったらどうしよう？'},P47:{form:'What do you say to ～?',gist:'～なんてどう？'}};
 const TYPES=['用事','雑談','切り抜け'];
-const INTERVAL=[0,14,30,90];
+const INTERVAL=[0,1,3,7,30];
 const $=s=>document.querySelector(s);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const pad=n=>String(n).padStart(2,'0');
@@ -324,7 +345,7 @@ const addDays=(k,n)=>{const d=new Date(k+'T00:00:00');d.setDate(d.getDate()+n);r
 
 /* ---------- 記録 ---------- */
 const KEY='bamenEigo.v1';
-function blank(){return {v:1,scenes:{},tips:{},days:{},today:null,goal:null,settings:{ja:true,rate:0.9,twist:0.3,all:false}};}
+function blank(){return {v:1,scenes:{},tips:{},days:{},today:null,goal:null,settings:{ja:true,rate:0.9,twist:0.3,all:false,homeEarly:false,mix:'mix',recall:true}};}
 let DB;try{DB=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'));DB.settings=Object.assign(blank().settings,DB.settings||{});}catch(e){DB=blank();}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}};
 const st=id=>DB.scenes[id]||(DB.scenes[id]={box:0,due:null,seen:0,last:null});
@@ -383,6 +404,9 @@ function landmark(lm){
   if(lm==='duomo')return `<rect x="122" y="80" width="76" height="33" fill="#e8d9c4"/><rect x="140" y="64" width="40" height="18" fill="#d9c6aa"/><path d="M140 66 Q160 28 180 66Z" fill="#c8693f"/><rect x="157" y="30" width="6" height="8" fill="#e8d9c4"/>${[128,186].map(x=>`<rect x="${x}" y="86" width="6" height="12" fill="#5b7f6a"/>`).join('')}`;
   if(lm==='sagrada')return `${[[134,30],[148,18],[162,18],[176,30]].map(([x,y])=>`<polygon points="${x-6},113 ${x},${y} ${x+6},113" fill="#c9b48c"/>`).join('')}<rect x="124" y="84" width="66" height="29" fill="#d8c59c"/>`;
   if(lm==='tram')return `<line x1="100" y1="112" x2="200" y2="112" stroke="#555" stroke-width="2"/><rect x="118" y="72" width="70" height="36" rx="5" fill="#f2c230"/><rect x="118" y="96" width="70" height="6" fill="#e8e1d0"/>${[124,140,156,172].map(x=>`<rect x="${x}" y="78" width="12" height="12" rx="1" fill="#cfe3ef"/>`).join('')}<line x1="153" y1="72" x2="160" y2="56" stroke="#333" stroke-width="1.5"/><text x="128" y="106" font-size="7" font-weight="700" fill="#333">28</text>`;
+  if(lm==='video')return `<rect x="120" y="60" width="70" height="44" rx="3" fill="#3d4f5c"/><rect x="124" y="64" width="62" height="34" fill="#cfe3ef"/><circle cx="155" cy="76" r="6" fill="#c98b5a"/><path d="M144 98 Q155 82 166 98Z" fill="#c0392b"/><rect x="112" y="104" width="86" height="4" rx="2" fill="#3d4f5c"/>`;
+  if(lm==='city')return `<rect x="118" y="58" width="22" height="55" fill="#b8c2c8"/><rect x="144" y="40" width="26" height="73" fill="#9eabb3"/><rect x="174" y="66" width="22" height="47" fill="#c9d0d4"/>${[64,76,88].map(y=>`<rect x="149" y="${y-14}" width="6" height="6" fill="#f3e3a0"/><rect x="159" y="${y-14}" width="6" height="6" fill="#f3e3a0"/>`).join('')}<rect x="186" y="84" width="3" height="29" fill="#555"/><circle cx="187.5" cy="82" r="4" fill="#c0392b"/>`;
+  if(lm==='office')return `<rect x="122" y="92" width="74" height="5" fill="#8a6a4a"/><rect x="132" y="66" width="44" height="26" rx="2" fill="#3d4f5c"/>${[0,1,2].map(i=>`<rect x="${136+i*13}" y="70" width="10" height="9" fill="#cfe3ef"/><rect x="${136+i*13}" y="81" width="10" height="7" fill="#e3ecd8"/>`).join('')}<rect x="126" y="97" width="4" height="16" fill="#8a6a4a"/><rect x="188" y="97" width="4" height="16" fill="#8a6a4a"/>`;
   return '';}
 function drawStage(el,pose,o={}){const st=o.stop?STOPS[o.stop-1]:null;el.style.background=o.bg||(st&&st.bg)||'#e3f1ec';
   let deco=o.sparkle?[[30,24],[176,30],[22,90],[184,92],[100,12]].map(([x,y])=>`<path d="M${x} ${y-6} L${x+2} ${y-2} L${x+6} ${y} L${x+2} ${y+2} L${x} ${y+6} L${x-2} ${y+2} L${x-6} ${y} L${x-2} ${y-2}Z" fill="${'#f2b705'}"/>`).join(''):'';
@@ -393,15 +417,21 @@ function nod(el){const h=el.querySelector('.phead');if(!h)return;h.classList.rem
 /* ---------- 画面 ---------- */
 function show(id){for(const s of document.querySelectorAll('section'))s.classList.toggle('hidden',s.id!==id);window.scrollTo(0,0);
   if(id==='home')renderHome();if(id==='route')renderRoute();if(id==='tips')renderTips();if(id==='settings')renderSettings();}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){abort();show(g.dataset.go);}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){abort();if(g.dataset.go==='route')ROUTE='travel';show(g.dataset.go);}});
 
-function stopUnlocked(n){if(DB.settings.all)return SCENES.some(s=>s.stop===n);if(n===1)return true;
+const HOME_FIRST=16;
+const isHome=n=>n>=HOME_FIRST;
+function travelDone(){return SCENES.filter(s=>s.stop===TRAVEL_LAST).every(s=>st(s.id).seen>0)&&travelUnlocked(TRAVEL_LAST);}
+function homeUnlocked(){return DB.settings.all||DB.settings.homeEarly||travelDone();}
+function stopUnlocked(n){if(isHome(n))return homeUnlocked()&&SCENES.some(s=>s.stop===n);return travelUnlocked(n);}
+function travelUnlocked(n){if(DB.settings.all)return SCENES.some(s=>s.stop===n);if(n===1)return true;
   const prev=SCENES.filter(s=>s.stop===n-1);return prev.length>0&&prev.every(s=>st(s.id).seen>0)&&SCENES.some(s=>s.stop===n);}
-const curStop=()=>{let c=1;for(const s of STOPS)if(stopUnlocked(s.n))c=s.n;return c;};
+const curStop=()=>{let c=1;for(const s of STOPS)if(!isHome(s.n)&&stopUnlocked(s.n))c=s.n;return c;};
 function streak(){let n=0,k=dkey();if(!DB.days[k])k=addDays(k,-1);while(DB.days[k]&&DB.days[k].length){n++;k=addDays(k,-1);}return n;}
 
 function pickToday(){const today=dkey();if(DB.today&&DB.today.date===today)return DB.today;
-  const avail=SCENES.filter(s=>stopUnlocked(s.stop));
+  let avail=SCENES.filter(s=>stopUnlocked(s.stop));const mx=DB.settings.mix;
+  if(mx!=='mix'&&homeUnlocked()){const f=avail.filter(s=>mx==='home'?isHome(s.stop):!isHome(s.stop));if(f.length)avail=f;}
   const due=avail.filter(s=>st(s.id).box>0&&st(s.id).due<=today).sort((a,b)=>st(a.id).due<st(b.id).due?-1:1);
   const review=due[0]||null;const picks=[];
   for(const ty of TYPES){if(review&&review.type===ty){picks.push(review.id);continue;}
@@ -409,7 +439,7 @@ function pickToday(){const today=dkey();if(DB.today&&DB.today.date===today)retur
     if(!c.length)c=avail.filter(s=>s.type===ty&&!(st(s.id).box>0&&st(s.id).due>today));
     if(!c.length)c=avail.filter(s=>s.type===ty);
     c.sort((a,b)=>(st(a.id).seen>0)-(st(b.id).seen>0)||(st(a.id).last||'').localeCompare(st(b.id).last||'')||a.stop-b.stop||a.id.localeCompare(b.id));
-    if(c[0])picks.push(c[0].id);}
+    if(c[0])picks.push(c[0].id);else{const any=avail.find(s=>!picks.includes(s.id));if(any)picks.push(any.id);}}
   DB.today={date:today,picks,review:review?review.id:null,done:[]};save();return DB.today;}
 const byId=id=>SCENES.find(s=>s.id===id);
 
@@ -420,13 +450,25 @@ function renderHome(){$('#ver').textContent='v'+VERSION;const sk=streak();$('#st
   const box=$('#todayList');box.innerHTML='';
   t.picks.forEach(id=>{const s=byId(id),d=t.done.includes(id);const r=document.createElement('div');r.className='scn';
     r.innerHTML=`<span class="badge b-${s.type}">${s.type}</span><div style="flex:1"><div>${s.title}</div><div class="sub">${s.unit}${t.review===id?'　<span class="rev">抜き打ち復習</span>':''}</div></div>${d?'<span class="done">✓</span>':''}`;box.appendChild(r);});
+  renderPattern();
   const left=t.picks.filter(id=>!t.done.includes(id)).length;$('#btnStart').textContent=left?`はじめる（${left}場面・約${left*2}分）`:'今日の3場面はおわりました（もう一度やる）';renderJourney();}
+
+function todayPattern(){const c=SCENES.filter(s=>s.pattern&&stopUnlocked(s.stop));if(!c.length)return null;
+  const today=dkey();if(DB.patDay&&DB.patDay.date===today&&c.some(s=>s.id===DB.patDay.id))return byId(DB.patDay.id);
+  const fresh=c.filter(s=>!st(s.id).seen);const pool=fresh.length?fresh:c;const h=[...today].reduce((a,ch)=>a*31+ch.charCodeAt(0)>>>0,7);
+  const sc=pool[h%pool.length];DB.patDay={date:today,id:sc.id};save();return sc;}
+function renderPattern(){const sc=todayPattern(),card=$('#patCard');if(!sc){card.classList.add('hidden');return;}card.classList.remove('hidden');
+  const p=PATTERNS[sc.pattern]||{form:sc.unit,gist:''},row=$('#patRow');row.innerHTML='';
+  const d=document.createElement('div');d.style.flex='1';const f=document.createElement('div');f.style.fontWeight='800';f.textContent=p.form;
+  const g=document.createElement('div');g.className='sub';g.textContent=p.gist+'　場面：'+sc.title;d.append(f,g);
+  const b=document.createElement('button');b.className='btn small';b.textContent='練習する';b.onclick=()=>{Voice.say(' ','en');startQueue([sc.id],true,'home');};
+  row.append(d,b);}
 
 /* ---------- 実行 ---------- */
 let RUN=0;const ABORT={};
 const ck=tok=>{if(tok!==RUN)throw ABORT;};
 const sleep=(ms,tok)=>new Promise((res,rej)=>setTimeout(()=>{tok!==RUN?rej(ABORT):res();},ms));
-function abort(){RUN++;Voice.stop();}
+function abort(){RUN++;Voice.stop();const b=$('#btnReveal');if(b)b.classList.add('hidden');}
 let Q=null; // 進行中の並び
 let CUR=null; // {sc, chs, text}
 function setPhase(t,frac){$('#phase').textContent=t;$('#pbar').style.width=((frac??0)*100)+'%';}
@@ -450,6 +492,11 @@ async function playScene(sc,idx,total,tok){
   drawStage(stage,'think',{stop});$('#sent').innerHTML='';$('#sentJa').textContent='';$('#hardEasy').classList.add('hidden');
   setPhase(rev?'久しぶりの場面です。覚えていますか？':'場面',0);
   if(DB.settings.ja)await Voice.say((rev?'久しぶりの場面です。覚えていますか？':'')+sc.setting_ja+' こんな時は、こう言おう。','ja',1.05);else await sleep(1800,tok);ck(tok);
+  // 思い出し：2回目以降は、日本語だけを見て先に英語を言ってみる
+  if(DB.settings.recall&&st(sc.id).seen>0){const sl0=sc.slots[0];$('#sent').textContent='？';$('#sentJa').textContent=jaFill(sc.ja,sl0);
+    drawStage(stage,'think',{stop});setPhase('思い出し：日本語を見て、英語で言ってみよう',.1);
+    if(DB.settings.ja)await Voice.say('英語で言ってみよう。','ja',1.05);ck(tok);
+    await reveal(tok);}
   // お手本と入れ替え
   const order=[0,...sc.slots.map((_,i)=>i).slice(1).sort(()=>Math.random()-.5).slice(0,2)];
   let lastSl=sc.slots[0];
@@ -474,6 +521,8 @@ async function playScene(sc,idx,total,tok){
   if(nx.next_en){drawStage(stage,'stand',{stop});showLine(nx.next_en,lastSl,jaFill(nx.next_ja,lastSl));setPhase('次の一言：お手本',.3);await sayEn(CUR.text,tok);await yourTurn(tok,stage);}
   endScene(sc);}
 
+function reveal(tok){return new Promise((res,rej)=>{const b=$('#btnReveal');b.classList.remove('hidden');
+  b.onclick=()=>{b.classList.add('hidden');b.onclick=null;tok!==RUN?rej(ABORT):res();};});}
 function quiz(tw,tok){return new Promise((res,rej)=>{$('#quizBox').classList.remove('hidden');$('#quizQ').textContent='聞き取り：'+tw.quiz_ja;$('#quizFb').textContent='';
   const box=$('#quizBtns');box.innerHTML='';const opts=[tw.quiz_answer,tw.quiz_wrong].sort(()=>Math.random()-.5);setPhase('どちら？（もう一度聞いてもOK）',.6);
   let first=true;
@@ -483,24 +532,24 @@ function quiz(tw,tok){return new Promise((res,rej)=>{$('#quizBox').classList.rem
 
 function endScene(sc){drawStage($('#runStage'),'kime',{stop:sc.stop,sparkle:true,label:'映えポーズ'});setPhase('この場面はおわり',1);
   $('#endBtns').classList.remove('hidden');$('#btnSkip').classList.add('hidden');
-  const s=st(sc.id);$('#endHint').textContent=s.box>0?`いまの間隔：${INTERVAL[s.box]}日。「大丈夫」でさらにのばします。`:'「大丈夫」を押すと、2週間後 → 1か月後 → 3か月後と、出る間隔がのびます。';}
+  const s=st(sc.id);$('#endHint').textContent=s.box>0?`いまの間隔：${INTERVAL[s.box]}日。「大丈夫」でさらにのばします。`:'「大丈夫」を押すと、翌日 → 3日後 → 1週間後 → 1か月後と、出る間隔がのびます。';}
 
 function record(sc,kind){const s=st(sc.id),today=dkey();s.seen++;s.last=today;
-  if(kind==='ok'){s.box=Math.min(3,s.box+1);s.due=addDays(today,INTERVAL[s.box]);}
+  if(kind==='ok'){s.box=Math.min(INTERVAL.length-1,s.box+1);s.due=addDays(today,INTERVAL[s.box]);}
   else if(kind==='again'){s.box=0;s.due=null;}
   else if(s.box>0&&s.due&&s.due<=today){s.due=addDays(today,INTERVAL[s.box]);}
   (DB.days[today]=DB.days[today]||[]).includes(sc.id)||DB.days[today].push(sc.id);
   if(DB.today&&DB.today.date===today&&DB.today.picks.includes(sc.id)&&!DB.today.done.includes(sc.id))DB.today.done.push(sc.id);
   save();}
 
-function startQueue(ids,single){Q={ids,i:0,single,results:[]};nextInQueue();}
+function startQueue(ids,single,back){Q={ids,i:0,single,back:back||'route',results:[]};nextInQueue();}
 function nextInQueue(){if(!Q)return;if(Q.i>=Q.ids.length){finish();return;}
   const sc=byId(Q.ids[Q.i]);show('run');abort();const tok=RUN;
   playScene(sc,Q.single?null:Q.i,Q.ids.length,tok).catch(e=>{if(e!==ABORT)console.error(e);});}
 function afterScene(kind){const sc=byId(Q.ids[Q.i]);record(sc,kind);
   if(kind==='again'){(Q.again=Q.again||{})[sc.id]=true;abort();const tok=RUN;playScene(sc,Q.single?null:Q.i,Q.ids.length,tok).catch(e=>{if(e!==ABORT)console.error(e);});return;}
   Q.results.push([sc,kind]);Q.i++;
-  if(!Q.single&&Q.i<Q.ids.length)showTip(sc);else if(Q.single){Q=null;show('route');}else finish();}
+  if(!Q.single&&Q.i<Q.ids.length)showTip(sc);else if(Q.single){const bk=Q.back;Q=null;show(bk);}else finish();}
 $('#bAgain').onclick=()=>afterScene('again');$('#bOk').onclick=()=>afterScene('ok');$('#bNext').onclick=()=>afterScene('next');
 $('#btnSkip').onclick=()=>{abort();$('#replyBox').classList.add('hidden');endScene(byId(Q.ids[Q.i]));};
 $('#btnHear').onclick=()=>{if(CUR){Voice.stop();Voice.say(CUR.text,'en',DB.settings.rate);}};
@@ -535,13 +584,17 @@ function finish(){abort();const res=Q?Q.results:[],again=(Q&&Q.again)||{};Q=null
   $('#finList').innerHTML=res.map(([s,k])=>`<div class="res"><span>${s.title}</span><span class="sub">${again[s.id]?'もう一回で言えた・':''}${k==='ok'?'大丈夫':'次へ'}</span></div>`).join('')||'<div class="sub">記録なし</div>';
   $('#finLine').textContent=rnd(FIN_LINES);Voice.say('Great job!','en',DB.settings.rate);}
 $('#finHome').onclick=()=>show('home');
+$('#goHome').onclick=()=>{abort();openRoute('home');};
+$('#tabTravel').onclick=()=>openRoute('travel');$('#tabHome').onclick=()=>openRoute('home');
+$('#openHome').onclick=()=>{DB.settings.homeEarly=true;DB.today=null;save();openRoute('home');};
 
 /* ---------- 旅の進み具合・完走 ---------- */
 function stopDone(n){const sc=SCENES.filter(s=>s.stop===n);return sc.length>0&&sc.every(s=>st(s.id).seen>0);}
-function journeyComplete(){return STOPS.every(s=>stopDone(s.n));}
+const stopsWithScenes=()=>STOPS.filter(s=>SCENES.some(x=>x.stop===s.n));
+function journeyComplete(){return stopsWithScenes().every(s=>stopDone(s.n));}
 function renderJourney(){const box=$('#journeyList');if(!box)return;box.innerHTML='';
-  const doneStops=STOPS.filter(s=>stopDone(s.n)).length,seen=SCENES.filter(s=>st(s.id).seen>0).length;
-  $('#journeyProg').textContent=journeyComplete()?`全${STOPS.length}地点・全${SCENES.length}場面を完走しました`:`${STOPS.length}地点中 ${doneStops}地点に到着 ・ ${SCENES.length}場面中 ${seen}場面を練習済み`;
+  const withScenes=stopsWithScenes(),doneStops=withScenes.filter(s=>stopDone(s.n)).length,seen=SCENES.filter(s=>st(s.id).seen>0).length;
+  $('#journeyProg').textContent=journeyComplete()?`全${withScenes.length}地点・全${SCENES.length}場面を完走しました`:`${withScenes.length}地点中 ${doneStops}地点に到着 ・ ${SCENES.length}場面中 ${seen}場面を練習済み`;
   $('#goalBanner').classList.toggle('hidden',!journeyComplete());
   let nowFound=false;const wrap=document.createElement('div');wrap.className='jwrap';
   STOPS.forEach(sp=>{const done=stopDone(sp.n),un=stopUnlocked(sp.n);const isNow=!done&&un&&!nowFound;if(isNow)nowFound=true;
@@ -558,7 +611,7 @@ function renderJourney(){const box=$('#journeyList');if(!box)return;box.innerHTM
   box.appendChild(wrap);}
 function renderGoal(res){show('goal');drawStage($('#goalStage'),'kime',{bg:'#fff3c4',sparkle:true,label:'完走',x:52});
   const days=Object.keys(DB.days).length,ok=SCENES.filter(s=>st(s.id).box>0).length,tips=Object.keys(DB.tips).length;
-  $('#goalStats').innerHTML=`<div class="res"><span>到着した地点</span><b>全${STOPS.length}地点</b></div><div class="res"><span>練習した場面</span><b>全${SCENES.length}場面</b></div><div class="res"><span>「大丈夫」まで行った場面</span><b>${ok}場面</b></div><div class="res"><span>集めた豆知識</span><b>${tips}件</b></div><div class="res"><span>練習した日数</span><b>${days}日</b></div><div class="res" style="border-bottom:0"><span>完走日</span><b>${DB.goal||dkey()}</b></div>`;
+  $('#goalStats').innerHTML=`<div class="res"><span>到着した地点</span><b>全${stopsWithScenes().length}地点</b></div><div class="res"><span>練習した場面</span><b>全${SCENES.length}場面</b></div><div class="res"><span>「大丈夫」まで行った場面</span><b>${ok}場面</b></div><div class="res"><span>集めた豆知識</span><b>${tips}件</b></div><div class="res"><span>練習した日数</span><b>${days}日</b></div><div class="res" style="border-bottom:0"><span>完走日</span><b>${DB.goal||dkey()}</b></div>`;
   $('#goalList').innerHTML=res&&res.length?res.map(([s,k])=>`<div class="res"><span>${s.title}</span><span class="sub">${k==='ok'?'大丈夫':'次へ'}</span></div>`).join(''):'<div class="sub">場面は、ホームの「旅の進み具合」や「旅のルート」からいつでも練習できます</div>';
   Voice.say('You did it!','en',DB.settings.rate);}
 $('#goalHome').onclick=()=>show('home');
@@ -566,20 +619,29 @@ $('#goalRoute').onclick=()=>show('route');
 $('#goalBanner').onclick=()=>renderGoal(null);
 
 /* ---------- ルート ---------- */
-function renderRoute(){const box=$('#routeList');box.innerHTML='';const cs=curStop();
-  STOPS.forEach(s=>{const has=SCENES.some(x=>x.stop===s.n),un=stopUnlocked(s.n);const d=document.createElement('div');d.className='list-stop';
-    d.innerHTML=`<div style="display:flex;justify-content:space-between"><b>${s.n}. ${s.name}（${s.spot}）</b><span class="sub">${!has?'準備中':s.n===cs?'いまここ':un?'到着済み':'まだ'}</span></div>`;
+let ROUTE='travel';
+function openRoute(m){ROUTE=m;show('route');}
+function renderRoute(){const box=$('#routeList');box.innerHTML='';const cs=curStop();const hm=ROUTE==='home';
+  $('#routeTitle').textContent=hm?'帰国後の毎日（帰国編）':'ヨーロッパ編のルート';
+  $('#tabTravel').className='btn small '+(hm?'sec':'ok');$('#tabHome').className='btn small '+(hm?'ok':'sec');
+  const locked=hm&&!homeUnlocked();$('#homeLock').classList.toggle('hidden',!locked);box.classList.toggle('hidden',locked);
+  $('#routeNote').textContent=hm?'帰国編は、開いたあとはどの章からでも練習できます。準備中の章は、順に追加します。':'着いた地点の場面は、いつでも1つずつ練習できます。地点の4場面をひととおりやると、次の地点に進めます。';
+  STOPS.filter(s=>isHome(s.n)===hm).forEach(s=>{const has=SCENES.some(x=>x.stop===s.n),un=stopUnlocked(s.n);const d=document.createElement('div');d.className='list-stop';
+    d.innerHTML=`<div style="display:flex;justify-content:space-between"><b>${s.n}. ${s.name}（${s.spot}）</b><span class="sub">${!has?'準備中':isHome(s.n)?'練習できます':s.n===cs?'いまここ':un?'到着済み':'まだ'}</span></div>`;
     if(un){SCENES.filter(x=>x.stop===s.n).forEach(x=>{const r=document.createElement('div');r.className='scn';const t=st(x.id);
       r.innerHTML=`<span class="badge b-${x.type}">${x.type}</span><div style="flex:1">${x.title}<div class="sub">${x.unit}</div></div><span class="sub">${t.box>0?'大丈夫×'+t.box:t.seen?'✓':''}</span>`;
       r.onclick=()=>{Voice.say(' ','en');startQueue([x.id],true);};d.appendChild(r);});}
     box.appendChild(d);});}
 
 /* ---------- 設定 ---------- */
-function renderSettings(){const s=DB.settings;$('#sJa').checked=s.ja;$('#sRate').value=String(s.rate);$('#sTwist').value=String(s.twist);$('#sAll').checked=s.all;voiceInfo();}
+function renderSettings(){const s=DB.settings;$('#sJa').checked=s.ja;$('#sRecall').checked=s.recall;$('#sHome').checked=s.homeEarly;$('#sMix').value=s.mix;$('#sRate').value=String(s.rate);$('#sTwist').value=String(s.twist);$('#sAll').checked=s.all;voiceInfo();}
 $('#sJa').onchange=e=>{DB.settings.ja=e.target.checked;save();};
 $('#sRate').onchange=e=>{DB.settings.rate=+e.target.value;save();};
 $('#sTwist').onchange=e=>{DB.settings.twist=+e.target.value;save();};
 $('#sAll').onchange=e=>{DB.settings.all=e.target.checked;DB.today=null;save();};
+$('#sRecall').onchange=e=>{DB.settings.recall=e.target.checked;save();};
+$('#sHome').onchange=e=>{DB.settings.homeEarly=e.target.checked;DB.today=null;save();};
+$('#sMix').onchange=e=>{DB.settings.mix=e.target.value;DB.today=null;save();};
 $('#testJa').onclick=()=>{Voice.stop();Voice.say('カフェのカウンター。飲み物を頼みたい。','ja');};
 $('#testEn').onclick=()=>{Voice.stop();Voice.say('Can I have a coffee, please?','en',DB.settings.rate);};
 $('#testMix').onclick=async()=>{Voice.stop();await Voice.say('こんな時は、こう言おう。','ja');await Voice.say('Can I have a coffee, please?','en',DB.settings.rate);await Voice.say('もう一度。','ja');await Voice.say('A coffee, please.','en',DB.settings.rate);};
